@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نتعلم</title>
+<meta name="claude:search" content="نتعلم: مجلة تعليمية بالعربية من التحضيري إلى الثانوي مع قسم للأستاذ. تصفح حسب الطور والسنة والمادة.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap");
+:root{color-scheme:light;--bg:#f4f7f6;--card:#fff;--ink:#14231e;--line:#d5e0dc;--main:#047857}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14181c;--card:#1f252b;--ink:#e6edea;--line:#343e46;--main:#34d399}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14181c;--card:#1f252b;--ink:#e6edea;--line:#343e46;--main:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Readex Pro",Tahoma,sans-serif}
+header,main,footer{max-width:900px;margin:auto;padding:14px 16px}
+a{color:var(--main);text-decoration:none}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-bottom:3px solid var(--main)}
+.logo{font-size:1.8rem;font-weight:700;margin-inline-end:auto}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px}
+button{cursor:pointer}input{width:100%;padding:12px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0 24px}
+.tile{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:5px solid var(--c,var(--main));border-radius:12px;padding:10px;transition:transform .15s}
+.tile i{font-style:normal;font-size:1.5rem;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--c,var(--main)) 18%,transparent);transition:transform .2s}
+.tile b{flex:1;font-weight:600}.tile small{opacity:.7}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px)}
+.tile:hover i,.tile:active i{transform:scale(1.15) rotate(-8deg)}
+h1{font-size:1.6rem;color:var(--main)}.band{background:color-mix(in srgb,var(--c) 18%,transparent);border-inline-start:6px solid var(--c);border-radius:10px;padding:6px 12px}.btn{display:inline-block;border:2px solid var(--main);border-radius:10px;padding:6px 16px}h2{font-size:1.15rem}
+.eq{direction:ltr;text-align:center;border-block:1px solid var(--line);padding:8px;overflow-x:auto}
+summary{cursor:pointer;color:var(--main)}
+fieldset{border:1px solid var(--line);margin:12px 0}fieldset button{margin:4px}
+.good{border:2px solid var(--main);font-weight:700}.bad{border:2px solid #ef4444}
+footer{display:flex;gap:16px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#064e3b,#0f766e 55%,#1e3a8a);color:#fff;border-radius:20px;padding:36px 24px 44px;text-align:center;margin-bottom:14px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.5;opacity:.22;pointer-events:none}
+.hero h1,.hero p{position:relative}.hero h1{color:#fff;font-size:2.4rem;margin:0}.hero p{max-width:560px;margin:8px auto 0}
+.hero.inner{background:linear-gradient(135deg,color-mix(in srgb,var(--main) 45%,#000),color-mix(in srgb,var(--main) 80%,#000));padding:24px}
+.hero.inner h1{font-size:1.7rem}
+.tile{animation:pop .35s backwards}.tile:nth-child(2n){animation-delay:.06s}.tile:nth-child(3n){animation-delay:.12s}
+.tile i{animation:float 3s ease-in-out infinite}
+.tile:hover i,.tile:focus-visible i{animation:wiggle .6s;background:var(--c,var(--main))}
+.tile.go i{animation:spin .35s;background:var(--c,var(--main))}.tile:active{scale:.96}
+@keyframes pop{from{opacity:0;scale:.9}}
+@keyframes float{50%{translate:0 -4px}}
+@keyframes wiggle{25%{rotate:-18deg;scale:1.2}55%{rotate:14deg;scale:1.2}80%{rotate:-6deg}}
+@keyframes spin{to{rotate:-360deg;scale:1.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">📖 نتعلم</a><a href="#exams">📝 الفروض والاختبارات</a><a href="#teacher">👩‍🏫 قسم الأستاذ</a><button id="theme" aria-label="تبديل الوضع الليلي">🌓</button></header>
+<main id="app">فعّل JavaScript وتأكد من وجود ملف data.js</main>
+<footer><a href="#about">من نحن</a><a href="#contact">✉️ تواصل معنا</a><a href="#privacy">سياسة الخصوصية</a></footer>
+<script src="data.js"></script>
+<script>
+const app=document.getElementById("app");
+const TYPES={test:["✏️","الفروض"],exam:["📝","الاختبارات"],lesson:["📚","الدروس والملخصات"],exercise:["✅","التمارين"],quiz:["🎯","اختبارات تفاعلية"],article:["📰","مقالات"],file:["📁","ملفات"]};
+const TEACHER={memo:["🗒️","المذكرات"],plan:["🗓️","التدرج السنوي"],file:["📁","وثائق ونماذج"]};
+const RED="#ef4444",PINK="#ec4899";
+const YEARS={};STAGES.forEach(st=>Object.entries(st.years).forEach(([k,v])=>YEARS[k]={name:v[0],subjects:v[1],color:st.color,icon:st.icon}));
+const tile=(href,icon,name,note="",color="")=>`<a class="tile" href="${href}" ${color?`style="--c:${color}"`:""}><i>${icon}</i><b>${name}</b><small>${note}</small></a>`;
+const grid=h=>`<div class="grid">${h}</div>`;
+const count=list=>list.length?list.length+" منشور":"قريبا";
+const links=list=>grid(list.map(p=>tile("#p-"+p.id,(TYPES[p.type]||TEACHER[p.type]||["📄"])[0],p.title,p.term?"الفصل "+p.term:"")).join(""));
+const sections=(map,list)=>Object.entries(map).map(([k,[icon,name]])=>{const l=list.filter(p=>p.type===k);return `<h2>${icon} ${name}</h2>`+(l.length?links(l):"<p><small>لا يوجد محتوى بعد.</small></p>")}).join("");
+
+function home(){
+  app.innerHTML=`<section class="hero"><svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 190C150 130 300 250 450 190S750 130 900 180M0 215C150 155 300 275 450 215S750 155 900 205M0 240C150 180 300 300 450 240S750 180 900 230"/><circle cx="90" cy="60" r="34"/><ellipse cx="90" cy="60" rx="58" ry="18" transform="rotate(-25 90 60)"/><path d="M780 40l70 70-14 14-70-70-4-18zM790 130h90M120 130l30-48 30 48zM660 30h50v50h-50zM240 35q25-14 50 0v40q-25-14-50 0zM290 35q25-14 50 0v40q-25-14-50 0"/></svg><h1>نتعلم</h1><p>مجلتك التعليمية: دروس وملخصات، فروض واختبارات، وتمارين تفاعلية من التحضيري إلى البكالوريا، مع فضاء خاص بالأساتذة.</p></section>
+  `+grid(tile("#exams","📝","بنك الفروض والاختبارات","حسب السنة والفصل",RED))+`
+  <input id="q" type="search" placeholder="ابحث عن درس أو اختبار" aria-label="بحث"><div id="found"></div>`+
+  STAGES.map(st=>`<h2 class="band" style="--c:${st.color}">${st.icon} ${st.name}</h2>`+grid(Object.entries(st.years).map(([k,v])=>tile("#y-"+k,st.icon,v[0],count(POSTS.filter(p=>p.level===k)),st.color)).join(""))).join("")+
+  `<h2 class="band" style="--c:${PINK}">👩‍🏫 للأساتذة</h2>`+grid(tile("#teacher","👩‍🏫","قسم الأستاذ",count(POSTS.filter(p=>p.level==="t")),"#ec4899"));
+  const q=document.getElementById("q");
+  q.oninput=()=>{const t=q.value.trim(),l=t?POSTS.filter(p=>(p.title+" "+p.subject).includes(t)):[];
+    document.getElementById("found").innerHTML=l.length?links(l):t?"<p>لا توجد نتائج. جرّب كلمة أخرى.</p>":""};
+}
+function exams(a){
+  const y=YEARS[a];
+  if(!y){app.innerHTML=`<a href="#home">الرئيسية</a><h1>📝 بنك الفروض والاختبارات</h1><p>اختر سنتك:</p>`+STAGES.map(st=>`<h2 class="band" style="--c:${st.color}">${st.name}</h2>`+grid(Object.entries(st.years).map(([k,v])=>tile("#exams-"+k,"📝",v[0],count(POSTS.filter(p=>p.level===k&&(p.type==="test"||p.type==="exam"))),st.color)).join(""))).join("");return}
+  app.innerHTML=`<a href="#exams">بنك الفروض والاختبارات</a><h1>${y.name}</h1>`+[1,2,3].map(t=>`<h2>الفصل ${t}</h2>`+["test","exam"].map(k=>{const l=POSTS.filter(p=>p.level===a&&p.term===t&&p.type===k);return `<h3>${TYPES[k][0]} ${TYPES[k][1]}</h3>`+(l.length?links(l):"<p><small>قريبا.</small></p>")}).join("")).join("");
+}
+const ART=`<svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 190C150 130 300 250 450 190S750 130 900 180M0 215C150 155 300 275 450 215S750 155 900 205M0 240C150 180 300 300 450 240S750 180 900 230"/><circle cx="90" cy="60" r="34"/><ellipse cx="90" cy="60" rx="58" ry="18" transform="rotate(-25 90 60)"/><path d="M780 40l70 70-14 14-70-70-4-18zM790 130h90M120 130l30-48 30 48zM660 30h50v50h-50zM240 35q25-14 50 0v40q-25-14-50 0zM290 35q25-14 50 0v40q-25-14-50 0"/></svg>`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+app.addEventListener("click",e=>{const t=e.target.closest("a.tile");if(!t||calm.matches||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();t.classList.add("go");setTimeout(()=>location.hash=t.getAttribute("href"),300)});
+function banner(){const h1=app.querySelector("h1");if(!h1||app.querySelector(".hero"))return;
+  const s=document.createElement("section");s.className="hero inner";s.innerHTML=ART;h1.before(s);s.append(h1)}
+function show(){
+  const h=location.hash.slice(1),[kind,a,b]=h.split("-"),y=YEARS[a];
+  const tone=kind==="exams"?RED:h==="teacher"?PINK:(y||YEARS[(POSTS.find(x=>"p-"+x.id===h)||{}).level]||{}).color;
+  tone?app.style.setProperty("--main",tone):app.style.removeProperty("--main");
+  if(kind==="exams") exams(a);
+  else if(kind==="y"&&y) app.innerHTML=`<a href="#home">الرئيسية</a><h1>${y.name}</h1>`+grid(y.subjects.map((s,i)=>tile(`#s-${a}-${i}`,ICONS[s]||"📗",s,count(POSTS.filter(p=>p.level===a&&p.subject===s)),y.color)).join(""));
+  else if(kind==="s"&&y&&y.subjects[b]) app.innerHTML=`<a href="#y-${a}">${y.name}</a><h1>${y.subjects[b]}</h1>`+sections(TYPES,POSTS.filter(p=>p.level===a&&p.subject===y.subjects[b]));
+  else if(h==="teacher") app.innerHTML=`<a href="#home">الرئيسية</a><h1>قسم الأستاذ</h1>`+sections(TEACHER,POSTS.filter(p=>p.level==="t"));
+  else if(PAGES[h]) app.innerHTML=`<h1>${PAGES[h].title}</h1>${PAGES[h].body}`;
+  else if(kind==="p"){
+    const p=POSTS.find(x=>"p-"+x.id===h);
+    if(!p) return home();
+    const yr=YEARS[p.level], back=yr?`#s-${p.level}-${yr.subjects.indexOf(p.subject)}`:"#teacher";
+    app.innerHTML=`<a href="${back}">${yr?yr.name+"، "+p.subject:"قسم الأستاذ"}</a><h1>${p.title}</h1><small>آخر مراجعة: <bdi>${p.reviewed}</bdi></small>${p.body||""}`;
+    (p.questions||[]).forEach(item=>{const box=document.createElement("fieldset");box.innerHTML=`<legend><bdi>${item.q}</bdi></legend>`;
+      item.options.forEach((o,i)=>{const btn=document.createElement("button");btn.textContent=o;
+        btn.onclick=()=>{const all=box.querySelectorAll("button");all.forEach(x=>x.disabled=true);all[item.answer].className="good";all[item.answer].textContent+=" ✓";if(i!==item.answer){btn.className="bad";btn.textContent+=" ✗"}};
+        box.append(btn)});app.append(box)});
+  } else home();
+  banner();
+  scrollTo(0,0);
+}
+document.getElementById("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
